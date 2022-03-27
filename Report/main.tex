@@ -158,17 +158,23 @@ dfa_delta = let delta qs c = qs in delta }
 
 \section{Project}
 
-The project will be to compile code from a programming language of your choice to assembly and to explain the assembly code and compilation process using the knowledge your learned in this course. 
+\medskip For my project, I wanted to stick to my theme of my video game development minor, and incorporate a game into the project. 
+\medskip I believe the best way to approach this is generate a basic game that everyone knows the rules for, and use that as an example of how the code can be converted into assembly. 
+\medskip I will be focusing on C++ as a programming language, and its counterpart compiler g++ to gain a better understanding of how the program is translated into a computer readable format. 
+\medskip\medskip For this example, I will focus on the game Rock Paper Scissors. 
+\medskip When written in C++, it is very intuitive to me, in the sense that everything should just work when the program is run. 
+\medskip However, this isn't the whole process of getting a program to run on a computer. 
+\medskip The computer takes the C++ code and compiles it into a completely different language, one that looks like nonsense at a first glance to an average person. 
+\medskip However, this is an incredibly important step because without the assembly process, computers would take much longer trying to perform basic tasks, as everything they have to interpret would have to be translated at run time. 
+\medskip By moving this language translation to any time before the program is executed, developers save consumers the time of waiting for their computer to understand what to do, and make referencing other programs a lot simpler. 
+\medskip I chose Rock Paper Scissors as an arbitrary example for a few reasons. 
+\medskip For one, everyone should already know exactly how to play, and there is very little room to make a mistake.
+\medskip I also chose rock paper scissors because it's a game totally left up to chance when played against a computer. 
+\medskip When playing against another person there are all sorts of strategies that pros use to get inside the minds of their opponents, resulting in their defeat. 
+\medskip When playing a computer however, their choice is entirely random, meaning you can't predict their next move. 
+\medskip I believe this adds an element of true randomness to the game, meaning there is really no skill required, so anyone can come out a winner.
+\medskip Furthermore, this game can be played as many times as the user wants, so the core game play loop is quite nice.
 
-\medskip\noindent
-Pro tips:
-\begin{itemize}
-\item Choose a compiled (not interpreted) programming language.
-\item Choose a language that you find interesting anyway.
-\item Start early.
-\item Come to office hours. I have not run this part of the course before and I am really interested what you will find.
-\end{itemize}
- 
 \section{Conclusions}\label{conclusions}
 
 (approx 400 words)
@@ -178,8 +184,11 @@ In the conclusion, I want a critical reflection on the content of the course. St
 \begin{thebibliography}{99}
 \bibitem[HMU]{Hopcroft}
 	John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman:
-\href{http://ce.sharif.edu/courses/94-95/1/ce414-2/resources/root/Text%20Books/Automata/John%20E.%20Hopcroft,%20Rajeev%20Motwani,%20Jeffrey%20D.%20Ullman-Introduction%20to%20Automata%20Theory,%20Languages,%20and%20Computations-Prentice%20Hall%20(2006).pdf}{Introduction to automata theory, languages, and computation,} 3rd Edition. Pearson international edition, Addison-Wesley 2007
-
+\href{http://ce.sharif.edu/courses/94-95/1/ce414-2/resources/root/Text%20Books/Automata/John%20E.%20Hopcroft,%20Rajeev%20Motwani,%20Jeffrey%20D.%20Ullman-Introduction%20to%20Automata%20Theory,%20Languages,%20and%20Computations-Prentice%20Hall%20(2006).pdf}{Introduction to automata theory, languages, and computation,} 3rd Edition. Pearson international edition, Addison-Wesley 2007 
+\bibitem[RPS]{Saqib}
+	M. Saqib:
+\href{https://www.mycplus.com/source-code/cplusplus-source-code/rock-paper-scissors-game-in-c/}{Rock, Paper, Scissors Game in C++
+} MyCPlus 2021
 \end{thebibliography}
 
 \end{document}
