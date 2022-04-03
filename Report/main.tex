@@ -159,21 +159,98 @@ dfa_delta = let delta qs c = qs in delta }
 \section{Project}
 
 \medskip For my project, I wanted to stick to my theme of my video game development minor, and incorporate a game into the project. 
-\medskip I believe the best way to approach this is generate a basic game that everyone knows the rules for, and use that as an example of how the code can be converted into assembly. 
-\medskip I will be focusing on C++ as a programming language, and its counterpart compiler g++ to gain a better understanding of how the program is translated into a computer readable format. 
-\medskip\medskip For this example, I will focus on the game Rock Paper Scissors. 
-\medskip When written in C++, it is very intuitive to me, in the sense that everything should just work when the program is run. 
-\medskip However, this isn't the whole process of getting a program to run on a computer. 
-\medskip The computer takes the C++ code and compiles it into a completely different language, one that looks like nonsense at a first glance to an average person. 
-\medskip However, this is an incredibly important step because without the assembly process, computers would take much longer trying to perform basic tasks, as everything they have to interpret would have to be translated at run time. 
-\medskip By moving this language translation to any time before the program is executed, developers save consumers the time of waiting for their computer to understand what to do, and make referencing other programs a lot simpler. 
-\medskip I chose Rock Paper Scissors as an arbitrary example for a few reasons. 
-\medskip For one, everyone should already know exactly how to play, and there is very little room to make a mistake.
-\medskip I also chose rock paper scissors because it's a game totally left up to chance when played against a computer. 
-\medskip When playing against another person there are all sorts of strategies that pros use to get inside the minds of their opponents, resulting in their defeat. 
-\medskip When playing a computer however, their choice is entirely random, meaning you can't predict their next move. 
-\medskip I believe this adds an element of true randomness to the game, meaning there is really no skill required, so anyone can come out a winner.
-\medskip Furthermore, this game can be played as many times as the user wants, so the core game play loop is quite nice.
+
+\medskip\noindent I believe the best way to approach this is generate a basic game that everyone knows the rules for, and use that as an example of how the code can be converted into assembly. 
+
+\medskip\noindent I will be focusing on C++ as a programming language, and its counterpart compiler g++ to gain a better understanding of how the program is translated into a computer readable format. 
+
+\medskip\noindent For this example, I will focus on the game Rock Paper Scissors. 
+
+\medskip\noindent When written in C++, it is very intuitive to me, in the sense that everything should just work when the program is run. 
+
+\medskip\noindent However, this isn't the whole process of getting a program to run on a computer. 
+
+\medskip\noindent The computer takes the C++ code and compiles it into a completely different language, one that looks like nonsense at a first glance to an average person. 
+
+\medskip\noindent However, this is an incredibly important step because without the assembly process, computers would take much longer trying to perform basic tasks, as everything they have to interpret would have to be translated at run time. 
+
+\medskip\noindent By moving this language translation to any time before the program is executed, developers save consumers the time of waiting for their computer to understand what to do, and make referencing other programs a lot simpler. 
+
+\medskip\noindent I chose Rock Paper Scissors as an example for a few reasons. 
+
+\medskip\noindent For one, everyone should already know exactly how to play, and there is very little room to make a mistake.
+
+\medskip\noindent I also chose rock paper scissors because it's a game totally left up to chance when played against a computer. 
+
+\medskip\noindent When playing against another person there are all sorts of strategies that pros use to get inside the minds of their opponents, resulting in their defeat. 
+
+\medskip\noindent When playing a computer however, their choice is entirely random, meaning you can't predict their next move. 
+
+\medskip\noindent I believe this adds an element of true randomness to the game, meaning there is really no skill required, so anyone can come out a winner.
+
+\medskip\noindent Furthermore, this game can be played as many times as the user wants, so the core game play loop is quite nice.
+
+\medskip\noindent I'm basing my assembly process around an Open-Sourced rock paper scissors game \cite{RPS}, but with moderate modifications to improve the game-play flow, and add enhanced functionality. 
+
+\medskip\noindent For starters, the game is played once and then the user has to re-execute the program to play again. 
+
+\medskip\noindent I've added a sweet but simple loop to ensure the game can be played infinitely in theory, but to get the function of the user ending whenever they want I've added an exit function as well.
+
+\medskip\noindent This function builds off the logic that calculates who is the winner in any situation, yet this expands by adding a non valid move. 
+
+\medskip\noindent The goal was to terminate the program properly without leaving evidence of memory usage, and to be presented cleanly to the user.
+
+\medskip\noindent Finally, I had to make everything work together, and now the game feels more like a game, with a simple menu that provides all the options, and a game loop that can live forever.
+
+\medskip\noindent I won't display the entirety of the games c++ code here as it takes up too much space, however \href{https://github.com/spielmanchapman/cpsc402/blob/main/Report/rps.cpp}{here} is a link to view the full modified source code of the game. 
+
+\medskip\noindent Next, I began the process of compiling the c++ into assembly.
+
+\medskip\noindent This is done automatically when entering "g++ filename.cpp filename", however it then creates a version of the code in assembly language, with no file extension. 
+
+\medskip\noindent This leads the computer to be not quite sure how to handle the file, unless used properly with a command line. 
+
+\medskip\noindent An example of this is when you try and open the file in a text editor to see what the code looks like: 
+
+\medskip\begin{center}
+\includegraphics[width=14cm, height=8cm]{13.png}
+\end{center}
+
+\medskip\noindent A lot of the code is represented as unknown, by displaying ACK, NUL, DEL, etc.
+
+\medskip\noindent This is because those values are actually in hexadecimal, which in this case Notepad++ (My text editor of choice) does not display regularly. 
+
+\medskip\noindent However if you look closely, you notice some of the code is displayed in normal ASCII characters, though it's almost completely different from what the original c++ code said.
+
+\medskip\noindent There are some short phrases that haven't been altered at all, but for the most part it's been translated to say something new.
+
+\medskip\noindent Basically, this is because Notepad++ uses a common profiler called Control Characters \cite{CC} which represents a character that doesn't even get written. 
+
+\medskip\noindent These characters are meant to cover something that is only designed in a way for a computer to understand, but as a human we still want a way to see what it is, much alike to the beautiful visualizations of black holes, which we cannot see in the way they are so often portrayed.
+
+\medskip\noindent In the CC source provided above, there is actually a table mapping every single Control Character with its Hex counterpart via an ASCII table, which is quite interesting if one is interested.
+
+\medskip\noindent There are a couple methods to actually get the assembly code in a human-readable format \cite{CWG}.
+
+\medskip\noindent For one, adding the -S flag when compiling from the command line.
+
+\medskip\noindent What this does is tells the computer to generate an assembly source file that does not have assembling or linking.
+
+\medskip\noindent There is also the -c flag, which compiles the assembles the program but does not link the object code.
+
+\medskip\noindent Using the -S flag we can view the entire compiled source code, in a human-readable format, as shown below:
+
+\medskip\begin{center}
+\includegraphics[width=14cm, height=8cm]{14.png}
+\end{center}
+
+\medskip\noindent Now this is the part where some people may ask, why not just write the original source code in this format? What's the point in compiling and assembling this?
+
+\medskip\noindent Well the answer is actually quite simple, the original c++ source code was not even 100 lines of code, however looking at the assembly it's almost 600 lines of code in total (549 to be exact)!
+
+\medskip\noindent So although it seems like it may not make sense to compile and assemble a programming language, without these steps either the computer or the programmer would have to deal with an even longer run-time.
+
+\medskip\noindent As of now this is the best solution to solving the run-time between programming in a human-readable format, and executing in a computer-readable format (in the most efficient manner).
 
 \section{Conclusions}\label{conclusions}
 
@@ -182,13 +259,16 @@ dfa_delta = let delta qs c = qs in delta }
 In the conclusion, I want a critical reflection on the content of the course. Step back from the technical details. How does the course fit into the wider world of programming languages and software engineering?
 
 \begin{thebibliography}{99}
-\bibitem[HMU]{Hopcroft}
-	John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman:
-\href{http://ce.sharif.edu/courses/94-95/1/ce414-2/resources/root/Text%20Books/Automata/John%20E.%20Hopcroft,%20Rajeev%20Motwani,%20Jeffrey%20D.%20Ullman-Introduction%20to%20Automata%20Theory,%20Languages,%20and%20Computations-Prentice%20Hall%20(2006).pdf}{Introduction to automata theory, languages, and computation,} 3rd Edition. Pearson international edition, Addison-Wesley 2007 
-\bibitem[RPS]{Saqib}
-	M. Saqib:
-\href{https://www.mycplus.com/source-code/cplusplus-source-code/rock-paper-scissors-game-in-c/}{Rock, Paper, Scissors Game in C++
-} MyCPlus 2021
+
+\bibitem[HMU]{Hopcroft} John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman: \href{https://bit.ly/3J6iWXk}{Introduction to automata theory, languages, and computation, 3rd Edition. Pearson international edition, Addison-Wesley 2007} Sharif University of Technology
+
+\bibitem[RPS]{RPS} M. Saqib: \href{https://www.mycplus.com/source-code/cplusplus-source-code/rock-paper-scissors-game-in-c/}{Rock, Paper, Scissors Game in C++} MyCPlus
+
+\bibitem[CWG]{CWG} Akshat Mahla: \href{https://www.geeksforgeeks.org/compiling-with-g-plus-plus/}{Compiling With G++ } Geeks for Geeks
+
+\bibitem[CC]{CC} Markus: \href{https://metadataconsulting.blogspot.com/2019/06/Notepad-Control-Characters-Explained.html}{Control Characters Explained} Meta Data Consulting
+
+
 \end{thebibliography}
 
 \end{document}
